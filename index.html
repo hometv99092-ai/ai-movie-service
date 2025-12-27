@@ -1,0 +1,36 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা AI Movie Service</title>
+<style>
+body { background:#111; color:#fff; font-family:sans-serif; text-align:center; }
+input, button { padding:10px; margin:5px; }
+img { width:200px; border-radius:10px; margin-top:10px; }
+</style>
+</head>
+<body>
+<h2>🎬 বাংলা AI Movie Service</h2>
+
+<input id="q" placeholder="মুভির নাম লিখুন (BN / EN)">
+<button onclick="search()">Search</button>
+
+<p id="result"></p>
+<img id="poster">
+
+<script>
+async function search() {
+  const text = document.getElementById("q").value;
+  const res = await fetch("/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
+  });
+  const data = await res.json();
+  document.getElementById("result").innerText = data.text;
+  document.getElementById("poster").src = data.poster;
+}
+</script>
+</body>
+</html>
